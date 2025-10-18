@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="mb-4">测试结果查询系统</h1>
+        <p class="lead mb-5">欢迎使用学生测试结果查询平台</p>
+        
+        <!-- 显示当前登录状态 -->
+        {% if session.admin_username %}
+        <div class="alert alert-warning">
+            当前登录管理员: {{ session.admin_username }}
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-sm btn-outline-danger ms-3">退出</a>
+        </div>
+        <div class="alert alert-info">
+            当前登录教师: {{ session.teacher_username }}
+            <a href="{{ url_for('teacher_logout') }}" class="btn btn-sm btn-outline-danger ms-3">退出</a>
+        </div>
+        {% elif session.student_name %}
+        <div class="alert alert-info">
+            当前登录学生: {{ session.student_name }}
+            <a href="{{ url_for('parent_logout') }}" class="btn btn-sm btn-outline-danger ms-3">退出</a>
+        </div>
+        {% endif %}
+        
+        <div class="row">
+            <!-- 管理端 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">管理端</h5>
+                        <p class="card-text">管理用户账户和系统设置</p>
+                        {% if session.admin_username %}
+                            <a href="{{ url_for('admin_home') }}" class="btn btn-warning">进入管理端</a>
+                        {% else %}
+                            <a href="{{ url_for('admin_login') }}" class="btn btn-warning">管理员登录</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">教师端</h5>
+                        <p class="card-text">上传学生测试成绩和图片</p>
+                        {% if session.teacher_username %}
+                            <a href="{{ url_for('teacher_home') }}" class="btn btn-primary">进入教师工作台</a>
+                        {% else %}
+                            <a href="{{ url_for('teacher_login') }}" class="btn btn-primary">教师登录</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">家长/学生端</h5>
+                        <p class="card-text">查询学生测试结果</p>
+                        {% if session.student_name %}
+                            <a href="{{ url_for('parent_dashboard', student_id=session.student_id) }}" class="btn btn-success">查看我的成绩</a>
+                        {% else %}
+                            <a href="{{ url_for('parent_login') }}" class="btn btn-success">学生登录</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
